@@ -21,6 +21,7 @@ class VinylControlManager;
 class TrackCollectionManager;
 class Library;
 class SkinControls;
+class RemoteControlServer;
 class ControlPushButton;
 struct LibraryScanResultSummary;
 
@@ -146,6 +147,7 @@ class CoreServices : public QObject {
     std::shared_ptr<mixxx::ScreensaverManager> m_pScreensaverManager;
 
     std::unique_ptr<SkinControls> m_pSkinControls;
+    std::unique_ptr<RemoteControlServer> m_pRemoteControlServer;
     std::unique_ptr<ControlPushButton> m_pTouchShift;
 
     Timer m_runtime_timer;

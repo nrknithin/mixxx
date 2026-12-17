@@ -33,6 +33,7 @@
 #include "moc_coreservices.cpp"
 #include "preferences/dialog/dlgpreferences.h"
 #include "preferences/settingsmanager.h"
+#include "remote/remotecontrolserver.h"
 #ifdef __MODPLUG__
 #include "preferences/dialog/dlgprefmodplug.h"
 #endif
@@ -734,6 +735,13 @@ void CoreServices::initialize() {
         }
     }
 
+    // AI-generated (Claude): start. Local control server for external tools
+    // such as the Claude MCP server (tools/mixxx-mcp).
+    m_pRemoteControlServer = std::make_unique<RemoteControlServer>(
+            pConfig, m_pPlayerManager);
+    m_pRemoteControlServer->start();
+    // AI-generated (Claude): end.
+
     m_isInitialized = true;
 
     ControllerScriptEngineBase::registerPlayerManager(getPlayerManager());
@@ -855,6 +863,10 @@ void CoreServices::finalize() {
 
     Timer t("CoreServices::~CoreServices");
     t.start();
+
+    // AI-generated (Claude): stop accepting remote commands before anything
+    // they touch is torn down.
+    m_pRemoteControlServer.reset();
 
 #ifdef MIXXX_USE_QML
     // Delete all the QML singletons in order to prevent controller leaks

@@ -1,0 +1,27 @@
+{
+  "name": "mixxx-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets Claude DJ with Mixxx: library search, harmonic planning, tempo/key matching, timed transitions and an autopilot.",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "bin": {
+    "mixxx-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "test": "tsc -p . && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
